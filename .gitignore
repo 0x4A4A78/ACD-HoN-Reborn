@@ -1,0 +1,10 @@
+bin/
+obj/
+publish/
+release-share/
+release-share-v2/
+*.pdb
+CamHeight-error.log
+.vs/
+*.user
+*.suo
