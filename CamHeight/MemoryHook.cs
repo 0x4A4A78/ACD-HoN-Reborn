@@ -45,6 +45,9 @@ public sealed class MemoryHook : IDisposable
 		public uint Alignment2;
 	}
 
+	// juvio.exe is only the parent launcher process; the game (and shared.dll) runs in heroesofnewerth.exe.
+	private const string GameProcessName = "heroesofnewerth";
+
 	private const uint PROCESS_ALL = 2035711u;
 
 	private const uint MEM_COMMIT = 4096u;
@@ -216,11 +219,11 @@ public sealed class MemoryHook : IDisposable
 	[DllImport("kernel32.dll", SetLastError = true)]
 	private static extern nint VirtualQueryEx(nint hProcess, nint lpAddress, out MEMORY_BASIC_INFORMATION64 lpBuffer, nint dwLength);
 
-	public static Process? FindJuvio()
+	public static Process? FindGame()
 	{
 		try
 		{
-			return Process.GetProcessesByName("juvio").OrderByDescending(delegate(Process p)
+			return Process.GetProcessesByName(GameProcessName).OrderByDescending(delegate(Process p)
 			{
 				try
 				{
@@ -369,9 +372,9 @@ public sealed class MemoryHook : IDisposable
 		}
 		if (!flag)
 		{
-			return "juvio เป\u0e47น 32-bit — ใช\u0e49 CamHeight_x86.exe";
+			return "เกมเป\u0e47น 32-bit — ใช\u0e49 CamHeight_x86.exe";
 		}
-		return "juvio เป\u0e47น 64-bit — ใช\u0e49 CamHeight_x64.exe";
+		return "เกมเป\u0e47น 64-bit — ใช\u0e49 CamHeight_x64.exe";
 	}
 
 	public static string GetJuvioBitnessLabel(Process proc)
@@ -918,11 +921,11 @@ public sealed class MemoryHook : IDisposable
 		return true;
 	}
 
-	private bool IsJuvioAlive()
+	private bool IsGameAlive()
 	{
 		try
 		{
-			Process process = FindJuvio();
+			Process process = FindGame();
 			return process != null && process.Id == _pid;
 		}
 		catch
@@ -1403,7 +1406,7 @@ public sealed class MemoryHook : IDisposable
 			{
 				return MaintainStatus.Ok;
 			}
-			if (!IsJuvioAlive())
+			if (!IsGameAlive())
 			{
 				return MaintainStatus.MapLoading;
 			}
@@ -1431,10 +1434,10 @@ public sealed class MemoryHook : IDisposable
 
 	private string? InstallHooks(float height)
 	{
-		Process process = FindJuvio();
+		Process process = FindGame();
 		if (process == null)
 		{
-			return "juvio.exe not running";
+			return "heroesofnewerth.exe not running — เปิดเกมก่อน";
 		}
 		string bitnessMismatchMessage = GetBitnessMismatchMessage(process);
 		if (bitnessMismatchMessage != null)

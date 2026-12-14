@@ -107,7 +107,7 @@ public class MainWindow : Window
 		root.Children.Add(brand);
 
 		var statusBorder = new Border { Background = SurfaceBrush, BorderBrush = UiBorderBrush, BorderThickness = new Thickness(1), CornerRadius = new CornerRadius(12), Padding = new Thickness(14, 10, 14, 10), Margin = new Thickness(0, 0, 0, 16) };
-		StatusText = new TextBlock { Text = "Waiting for juvio...", FontSize = 13, Foreground = MutedBrush };
+		StatusText = new TextBlock { Text = "Waiting for game...", FontSize = 13, Foreground = MutedBrush };
 		statusBorder.Child = StatusText;
 		Grid.SetRow(statusBorder, 2);
 		root.Children.Add(statusBorder);
@@ -235,7 +235,7 @@ public class MainWindow : Window
 	private void ValidateInput()
 	{
 		bool valid = TryGetInputValue(out _);
-		ApplyBtn.IsEnabled = valid && (MemoryHook.FindJuvio() != null || _applied);
+		ApplyBtn.IsEnabled = valid && (MemoryHook.FindGame() != null || _applied);
 		ValueInput.BorderBrush = valid ? AccentBrush : ErrorBrush;
 		ValidationText.Foreground = valid ? MutedBrush : ErrorBrush;
 		ValidationText.Text = valid ? "Allowed range: 20–80 · decimals accepted" : "Enter a number from 20 to 80";
@@ -331,7 +331,7 @@ public class MainWindow : Window
 			return;
 		}
 
-		Process? process = MemoryHook.FindJuvio();
+		Process? process = MemoryHook.FindGame();
 		if (process != null)
 		{
 			string? mismatch = MemoryHook.GetBitnessMismatchMessage(process);
